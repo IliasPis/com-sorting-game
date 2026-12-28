@@ -10,10 +10,8 @@ export function download(fileName, mediaType, base64) {
   const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
   const address = URL.createObjectURL(new Blob([bytes], { type: mediaType }));
 
-  const link = document.createElement('a');
-  link.href = address;
-  link.download = fileName;
-  link.click();
+  // The link never becomes part of the page. Its property "download" turns the click into a saved file.
+  Object.assign(document.createElement('a'), { href: address, download: fileName }).click();
 
   // The address keeps the whole picture in memory until it is released.
   setTimeout(() => URL.revokeObjectURL(address), 1000);
