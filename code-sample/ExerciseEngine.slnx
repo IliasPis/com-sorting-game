@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/ExerciseEngine/ExerciseEngine.csproj" />
+  <Project Path="tests/ExerciseEngine.Tests/ExerciseEngine.Tests.csproj" />
+  <Project Path="demo/ExerciseEngine.Demo.csproj" />
+</Solution>
